@@ -295,20 +295,23 @@
   const fraseCat = (ev) => ev.fala || FRASE[ev.catId] || `categoria ${ev.categoria || ''}`;
   const nomeFalado = (n) => String(n || '').replace(/[_.]/g, ' ').replace(/[^\p{L}\s]/gu, '').trim().split(/\s+/)[0] || '';
 
+  // nome das letras do jeito que se fala (a voz lê melhor "letra eme" do que "letra M")
+  const NOMES_LETRAS = { A: 'á', B: 'bê', C: 'cê', D: 'dê', E: 'é', F: 'efe', G: 'gê', H: 'agá', I: 'i', J: 'jota', K: 'cá', L: 'ele', M: 'eme', N: 'ene', O: 'ó', P: 'pê', Q: 'quê', R: 'erre', S: 'esse', T: 'tê', U: 'u', V: 'vê', W: 'dáblio', X: 'xis', Y: 'ípsilon', Z: 'zê' };
+  const letraFalada = (l) => NOMES_LETRAS[String(l || '').toUpperCase()] || l;
   function tratarEvento(ev) {
     window.dispatchEvent(new CustomEvent('jogo-evento', { detail: ev }));
     switch (ev.tipo) {
-      case 'valendo': Voz.falar(ev.pergunta ? `${ev.pergunta.falar} Valendo!` : `${fraseCat(ev)} que comece com a letra ${ev.letra}... Valendo!`); alerta(ev.relampago ? '⚡ VALENDO! ⚡<small>Rodada relâmpago</small>' : 'VALENDO!', 'verde', 1800); Sons.tocar('valendo'); break;
+      case 'valendo': Voz.falar(ev.pergunta ? `${ev.pergunta.falar} Valendo!` : `${fraseCat(ev)} que comece com a letra ${letraFalada(ev.letra)}... Valendo!`); alerta(ev.relampago ? '⚡ VALENDO! ⚡<small>Rodada relâmpago</small>' : 'VALENDO!', 'verde', 1800); Sons.tocar('valendo'); break;
       case 'resposta': Sons.tocar('resposta'); break;
       case 'stop': alerta('STOP!', 'vermelho', 2200, 'gigante'); Sons.tocar('stop'); setTimeout(() => Voz.falar('Stop! Acabou o tempo.'), 600); break;
       case 'melhor_rodada': if (ev.nome) setTimeout(() => Voz.falar(`Quem mais pontuou nessa rodada foi ${nomeFalado(ev.nome)}!`), 3500); break;
       case 'mais_tempo': alerta(`⏱ +${ev.segundos} SEGUNDOS!`, 'ciano'); Sons.tocar('alerta'); break;
       case 'desafio_voz': break;
-      case 'nova_letra': alerta(`🔄 LETRA NOVA: ${esc(ev.letra)}`, 'rosa'); Sons.tocar('pousar'); { const el = $('#letra'); el.textContent = ev.letra; pulsar(el, 'pousou'); } Voz.falar(`Mudou a letra! Agora com a letra ${ev.letra}.`); break;
+      case 'nova_letra': alerta(`🔄 LETRA NOVA: ${esc(ev.letra)}`, 'rosa'); Sons.tocar('pousar'); { const el = $('#letra'); el.textContent = ev.letra; pulsar(el, 'pousou'); } Voz.falar(`Mudou a letra! Agora com a letra ${letraFalada(ev.letra)}.`); break;
       case 'teste_voz': Voz.falar('Oi, gente! Bora jogar Adedonha? Uma fruta que comece com a letra M... Valendo!'); break;
       case 'nova_pergunta': alerta('🔄 NOVA PERGUNTA', 'rosa'); Sons.tocar('pousar'); { const el = $('#letra'); el.textContent = ev.letra; pulsar(el, 'pousou'); } Voz.falar(`Mudou! ${ev.falar}`); break;
       case 'resposta_certa': setTimeout(() => Voz.falar(ev.qual === 'conta' ? `A resposta é ${ev.resposta}!` : ev.revelar), 1800); break;
-      case 'nova_categoria': alerta(`🔄 NOVA CATEGORIA<small>${esc(ev.cat)}</small>`, 'rosa'); Sons.tocar('pousar'); Voz.falar(`Mudou a categoria! Agora vale ${fraseCat(ev)} com a letra ${ev.letra}.`); break;
+      case 'nova_categoria': alerta(`🔄 NOVA CATEGORIA<small>${esc(ev.cat)}</small>`, 'rosa'); Sons.tocar('pousar'); Voz.falar(`Mudou a categoria! Agora vale ${fraseCat(ev)} com a letra ${letraFalada(ev.letra)}.`); break;
       case 'categoria_eliminada': alerta(`💥 SAIU: ${esc(ev.cat)}`, 'vermelho'); Sons.tocar('ruim'); break;
       case 'desafio': Voz.falar(`Desafio: ${ev.desafio.descricao}`); alerta(`🎯 ${esc(ev.desafio.nome)}<small>${esc(ev.desafio.descricao)}${ev.catOuro ? ' — ' + esc(ev.catOuro) : ''}</small>`, 'rosa', 3400); Sons.tocar('alerta'); break;
       case 'multiplicador': alerta(`✖${ev.valor} PONTOS!`, 'amarelo'); Sons.tocar('alerta'); confete(80); break;

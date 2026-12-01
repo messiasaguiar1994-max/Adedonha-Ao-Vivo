@@ -13,7 +13,7 @@ const escXml = (t) => String(t).replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': 
 
 async function sintetizar(texto, voz, tom, velocidade) {
   const tts = new MsEdgeTTS({ connectionTimeoutMs: 8000, synthesisTimeoutMs: 15000 });
-  await tts.setMetadata(voz, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
+  await tts.setMetadata(voz, OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3);
   return new Promise((ok, erro) => {
     const partes = [];
     const { audioStream } = tts.toStream(escXml(texto), { pitch: tom, rate: velocidade });
@@ -29,7 +29,7 @@ export async function rotaVoz(req, res) {
   const texto = String(url.searchParams.get('t') || '').slice(0, 300).trim();
   const voz = VOZES[url.searchParams.get('v')] ? url.searchParams.get('v') : 'pt-BR-ThalitaMultilingualNeural';
   const limpa = (s, padrao) => (/^[+-]?\d{1,3}%$/.test(s || '') ? s : padrao);
-  const tom = limpa(url.searchParams.get('p'), '+10%');
+  const tom = limpa(url.searchParams.get('p'), '+0%');
   const vel = limpa(url.searchParams.get('r'), '+0%');
   const cors = { 'Access-Control-Allow-Origin': '*' };
   if (!texto) { res.writeHead(400, cors); return res.end(); }
