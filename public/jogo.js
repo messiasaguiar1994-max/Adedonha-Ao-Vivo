@@ -293,7 +293,8 @@
   // ---------- frases da voz ----------
   const FRASE = { time: 'um time de futebol', planta: 'uma planta', nome: 'um nome', animal: 'um animal', cidade: 'uma cidade', pais: 'um país', comida: 'uma comida', fruta: 'uma fruta', objeto: 'um objeto', profissao: 'uma profissão', filme: 'um filme ou série', celebridade: 'uma celebridade' };
   const fraseCat = (ev) => ev.fala || FRASE[ev.catId] || `categoria ${ev.categoria || ''}`;
-  const nomeFalado = (n) => String(n || '').replace(/[_.]/g, ' ').replace(/[^\p{L}\s]/gu, '').trim().split(/\s+/)[0] || '';
+  // nome completo como aparece na live (sem emojis e símbolos; _ e . viram espaço)
+  const nomeFalado = (n) => String(n || '').replace(/[_.]/g, ' ').replace(/[^\p{L}\p{N}\s]/gu, '').trim().split(/\s+/).slice(0, 5).join(' ').slice(0, 40) || '';
 
   // nome das letras do jeito que se fala (a voz lê melhor "letra eme" do que "letra M")
   const NOMES_LETRAS = { A: 'á', B: 'bê', C: 'cê', D: 'dê', E: 'é', F: 'efe', G: 'gê', H: 'agá', I: 'i', J: 'jota', K: 'cá', L: 'ele', M: 'eme', N: 'ene', O: 'ó', P: 'pê', Q: 'quê', R: 'erre', S: 'esse', T: 'tê', U: 'u', V: 'vê', W: 'dáblio', X: 'xis', Y: 'ípsilon', Z: 'zê' };
