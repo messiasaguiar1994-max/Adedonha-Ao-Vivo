@@ -173,13 +173,13 @@ function iniciar() {
     Object.assign(el.style, { position: 'absolute', left: '0', top: '0', width: '230px', willChange: 'transform' });
     camadaBaloes.appendChild(el);
     const inicio = performance.now();
-    const dur = 7000;
+    const dur = 8500;
     const x0 = 120 + Math.random() * 200;
     const x1 = 650 + Math.random() * 250;
     const pos = (agora) => {
       const k = Math.min(1, (agora - inicio) / dur);
       const x = x0 + (x1 - x0) * k + Math.sin(k * Math.PI * 3) * 50;
-      const y = ALTURA + 100 - (ALTURA + 700) * k;
+      const y = ALTURA + 100 - (ALTURA + 1150) * k; // sobe até sair pelo alto da tela (ela junto)
       return { x, y, k };
     };
     let pegou = false;
@@ -187,10 +187,10 @@ function iniciar() {
       const agora = performance.now();
       const p2 = pos(agora);
       el.style.transform = `translate(${p2.x}px, ${p2.y}px) rotate(${Math.sin(agora / 400) * 6}deg)`;
-      // no meio do caminho ela segura o barbante e voa junto por ~1 segundo
-      if (!pegou && p2.y < 1250 && estado.pronta && estado.ligada && !estado.falando) {
+      // no meio do caminho ela segura o barbante e passeia pendurada até o balão sumir
+      if (!pegou && p2.y < 1250 && p2.y > 250 && estado.pronta && estado.ligada && !estado.falando) {
         pegou = true;
-        estado.voando = { posicao: () => { const q = pos(performance.now()); return { x: q.x + 115, y: q.y + 470 }; }, ate: agora + 1100 };
+        estado.voando = { posicao: () => { const q = pos(performance.now()); return { x: q.x + 115, y: q.y + 470 }; }, ate: inicio + dur };
       }
       if (p2.k < 1) requestAnimationFrame(quadro);
       else { el.remove(); proximoBalao(); }

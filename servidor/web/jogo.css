@@ -304,3 +304,11 @@ body.fase-resultado #rankingVivo { display: none; }
 .t3 { display: flex; align-items: center; gap: 8px; padding: 6px 16px 6px 6px; border-radius: 40px; background: rgba(0,0,0,.45); font-weight: 800; font-size: 26px; max-width: 330px; }
 .t3 .av { width: 54px; height: 54px; font-size: 24px; } .t3.destaque .av { width: 94px; height: 94px; border: 3px solid #ffd23f; }
 .t3 .n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; } .t3 .p { color: var(--verde); } .t3 .med { font-size: 30px; }
+
+/* nomes mais legíveis na live (o vídeo do TikTok borra letra pequena): maiores, mais grossos e com contorno escuro */
+.carta { padding-left: 4px; padding-right: 4px; }
+.carta .cNome { font-size: 31px; font-weight: 900; letter-spacing: -.5px; color: #fff;
+  text-shadow: 0 0 2px #000, 0 2px 0 rgba(0,0,0,.9), 0 0 8px rgba(0,0,0,.6); }
+.carta .cPal { font-size: 25px; font-weight: 800; opacity: 1; color: #ffe27a; text-shadow: 0 0 2px #000, 0 2px 0 rgba(0,0,0,.8); }
+.carta.destaque .cNome { font-size: 36px; }
+.linhaRank .nome, .pod .nome { text-shadow: 0 0 2px #000, 0 2px 0 rgba(0,0,0,.8); }
