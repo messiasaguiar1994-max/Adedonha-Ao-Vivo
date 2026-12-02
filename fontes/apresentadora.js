@@ -40,7 +40,10 @@ function iniciar() {
     return;
   }
   renderer.setPixelRatio(1);
-  renderer.setSize(LARGURA / 2, ALTURA / 2, false); // metade da resolução: leve no celular
+  // no celular: metade da resolução (mais leve). No link do LIVE Studio/OBS (PC): resolução cheia, imagem nítida
+  const qp = new URLSearchParams(location.search);
+  const cheia = qp.has('usuario') || qp.has('u') || qp.get('teste') === '1' || qp.get('hd') === '1' || location.pathname.startsWith('/jogo');
+  renderer.setSize(cheia ? LARGURA : LARGURA / 2, cheia ? ALTURA : ALTURA / 2, false);
   renderer.setClearColor(0x000000, 0);
 
   const cena = new THREE.Scene();
