@@ -188,7 +188,7 @@ function iniciar() {
       const p2 = pos(agora);
       el.style.transform = `translate(${p2.x}px, ${p2.y}px) rotate(${Math.sin(agora / 400) * 6}deg)`;
       // no meio do caminho ela segura o barbante e passeia pendurada até o balão sumir
-      if (!pegou && p2.y < 1250 && p2.y > 250 && estado.pronta && estado.ligada && !estado.falando) {
+      if (!pegou && p2.y < 1250 && p2.y > 250 && estado.pronta && estado.ligada) {
         pegou = true;
         estado.voando = { posicao: () => { const q = pos(performance.now()); return { x: q.x + 115, y: q.y + 470 }; }, ate: inicio + dur };
       }

@@ -40,6 +40,9 @@ html = html.replace('<script src="/socket.io/socket.io.js"></script>', '<script 
 html = html.replace('</head>', '<link rel="stylesheet" href="/app.css">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">\n</head>');
 html = html.replace('<script src="/jogo.js"></script>', `<script src="/jogo.js"></script>\n${fs.readFileSync(path.join(RAIZ, 'app/menu.html'), 'utf8')}\n<script src="/menu.js"></script>`);
 html = html.replace('<title>Adedonha Ao Vivo — Tela do Jogo</title>', '<title>Adedonha Ao Vivo</title>');
+// número da versão nos arquivos: o navegador (LIVE Studio/OBS) sempre pega a versão nova
+const versao = Date.now().toString(36);
+html = html.replace(/(src|href)="\/(jogo\.js|sons\.js|apresentadora\.js|menu\.js|app\.js|jogo\.css|app\.css)"/g, `$1="/$2?v=${versao}"`);
 fs.writeFileSync(path.join(DIST, 'index.html'), html);
 console.log('Aplicativo montado em dist/');
 

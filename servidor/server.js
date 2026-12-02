@@ -20,7 +20,7 @@ function arquivoDoJogo(res, caminho) {
   if (!rel || rel === 'jogo' || rel === 'overlay') rel = 'index.html';
   const arq = path.join(WEB, rel);
   if (!arq.startsWith(WEB + path.sep) || !fs.existsSync(arq) || !fs.statSync(arq).isFile()) return false;
-  res.writeHead(200, { 'Content-Type': TIPOS[path.extname(arq).toLowerCase()] || 'application/octet-stream', 'Cache-Control': rel === 'index.html' ? 'no-cache' : 'max-age=600', ...CORS });
+  res.writeHead(200, { 'Content-Type': TIPOS[path.extname(arq).toLowerCase()] || 'application/octet-stream', 'Cache-Control': rel.startsWith('modelos/') ? 'max-age=3600' : 'no-cache, no-store, must-revalidate', ...CORS });
   fs.createReadStream(arq).pipe(res);
   return true;
 }
