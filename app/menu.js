@@ -64,6 +64,17 @@
   $('#mPainel').onclick = () => { salvarCampos(); abrirPainel(); };
   $('#mVoltar').onclick = fecharMenu;
 
+  // ---------- modo overlay (link no TikTok LIVE Studio / OBS) ----------
+  // ex.: .../?usuario=seuperfil   → conecta na live sozinho e já começa, sem menu e sem botões
+  //      .../?teste=1             → joga com robôs de teste (para ver funcionando)
+  const parametros = new URLSearchParams(location.search);
+  const usuarioLink = (parametros.get('usuario') || parametros.get('u') || '').trim().replace(/^@/, '');
+  if (usuarioLink || parametros.get('teste') === '1') {
+    document.body.classList.add('overlay');
+    $('#mUsuario').value = usuarioLink || $('#mUsuario').value;
+    setTimeout(() => (usuarioLink ? $('#mConectar') : $('#mTestar')).click(), 300);
+  }
+
   // ---------- painel por cima do jogo ----------
   function abrirPainel() {
     if (!painel.querySelector('iframe')) {

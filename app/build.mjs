@@ -42,3 +42,9 @@ html = html.replace('<script src="/jogo.js"></script>', `<script src="/jogo.js">
 html = html.replace('<title>Adedonha Ao Vivo — Tela do Jogo</title>', '<title>Adedonha Ao Vivo</title>');
 fs.writeFileSync(path.join(DIST, 'index.html'), html);
 console.log('Aplicativo montado em dist/');
+
+// cópia do jogo para o servidor do Render: vira o link para usar como fonte "Link/URL" no TikTok LIVE Studio
+const WEB = path.join(RAIZ, 'servidor', 'web');
+fs.rmSync(WEB, { recursive: true, force: true });
+fs.cpSync(DIST, WEB, { recursive: true });
+console.log('Cópia para o link do Render em servidor/web/');

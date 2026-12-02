@@ -8,6 +8,22 @@ import http from 'node:http';
 import { WebSocketServer } from 'ws';
 import { TikTokLiveConnection, WebcastEvent, ControlEvent } from 'tiktok-live-connector';
 import { rotaVoz } from './voz.js';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// a tela do jogo também fica neste endereço (para usar como link no TikTok LIVE Studio / OBS)
+const WEB = path.join(path.dirname(fileURLToPath(import.meta.url)), 'web');
+const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.glb': 'model/gltf-binary', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2', '.ico': 'image/x-icon' };
+function arquivoDoJogo(res, caminho) {
+  let rel = decodeURIComponent(caminho).replace(/^\/+/, '');
+  if (!rel || rel === 'jogo' || rel === 'overlay') rel = 'index.html';
+  const arq = path.join(WEB, rel);
+  if (!arq.startsWith(WEB + path.sep) || !fs.existsSync(arq) || !fs.statSync(arq).isFile()) return false;
+  res.writeHead(200, { 'Content-Type': TIPOS[path.extname(arq).toLowerCase()] || 'application/octet-stream', 'Cache-Control': rel === 'index.html' ? 'no-cache' : 'max-age=600', ...CORS });
+  fs.createReadStream(arq).pipe(res);
+  return true;
+}
 
 const PORT = Number(process.env.PORT) || 8787;
 const EULER = process.env.EULER_API_KEY || ''; // opcional: chave grátis do eulerstream.com
@@ -51,6 +67,7 @@ const server = http.createServer((req, res) => {
   }
   if (url.pathname === '/foto') return foto(res, url.searchParams.get('u') || '');
   if (url.pathname === '/voz') return rotaVoz(req, res);
+  try { if (arquivoDoJogo(res, url.pathname)) return; } catch { /* segue */ }
   res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', ...CORS });
   res.end('Servidor da Adedonha Ao Vivo ligado. Use o aplicativo no celular.');
 });
