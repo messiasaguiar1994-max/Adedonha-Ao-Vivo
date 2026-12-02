@@ -71,6 +71,8 @@
   const usuarioLink = (parametros.get('usuario') || parametros.get('u') || '').trim().replace(/^@/, '');
   if (usuarioLink || parametros.get('teste') === '1') {
     document.body.classList.add('overlay');
+    // &musica=0 → sem a música do jogo (você coloca a sua no LIVE Studio)
+    if (parametros.has('musica')) acao('config', { cfg: { efeitos: { musica: parametros.get('musica') !== '0' } } });
     $('#mUsuario').value = usuarioLink || $('#mUsuario').value;
     setTimeout(() => (usuarioLink ? $('#mConectar') : $('#mTestar')).click(), 300);
   }
