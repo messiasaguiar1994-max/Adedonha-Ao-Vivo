@@ -3,7 +3,7 @@
 import { MsEdgeTTS, OUTPUT_FORMAT } from 'msedge-tts';
 
 export const VOZES = {
-  'pt-BR-ThalitaMultilingualNeural': 'Thalita (jovem, doce)',
+  'pt-BR-ThalitaMultilingualNeural': 'Thalita (às vezes lê em inglês)',
   'pt-BR-FranciscaNeural': 'Francisca (moça)',
   'pt-BR-AntonioNeural': 'Antônio (homem)',
 };
@@ -27,7 +27,7 @@ async function sintetizar(texto, voz, tom, velocidade) {
 export async function rotaVoz(req, res) {
   const url = new URL(req.url, 'http://x');
   const texto = String(url.searchParams.get('t') || '').slice(0, 300).trim();
-  const voz = VOZES[url.searchParams.get('v')] ? url.searchParams.get('v') : 'pt-BR-ThalitaMultilingualNeural';
+  const voz = VOZES[url.searchParams.get('v')] ? url.searchParams.get('v') : 'pt-BR-FranciscaNeural';
   const limpa = (s, padrao) => (/^[+-]?\d{1,3}%$/.test(s || '') ? s : padrao);
   const tom = limpa(url.searchParams.get('p'), '+0%');
   const vel = limpa(url.searchParams.get('r'), '+0%');

@@ -258,7 +258,7 @@ window.Voz = (() => {
   async function prepararNatural(texto) {
     const base = typeof window.__servidorVoz === 'function' ? window.__servidorVoz() : '';
     const sinal = (n) => `${n >= 0 ? '+' : ''}${Math.round(n)}%`;
-    const url = `${base}/voz?t=${encodeURIComponent(texto)}&v=${encodeURIComponent(opcoes.vozNome || 'pt-BR-ThalitaMultilingualNeural')}&p=${encodeURIComponent(sinal(opcoes.vozTom ?? 0))}&r=${encodeURIComponent(sinal(opcoes.vozVelocidade ?? 0))}`;
+    const url = `${base}/voz?t=${encodeURIComponent(texto)}&v=${encodeURIComponent(opcoes.vozNome || 'pt-BR-FranciscaNeural')}&p=${encodeURIComponent(sinal(opcoes.vozTom ?? 0))}&r=${encodeURIComponent(sinal(opcoes.vozVelocidade ?? 0))}`;
     const ctrl = new AbortController();
     const limite = setTimeout(() => ctrl.abort(), 8000);
     const r = await fetch(url, { signal: ctrl.signal });

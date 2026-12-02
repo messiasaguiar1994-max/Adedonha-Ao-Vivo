@@ -2033,7 +2033,7 @@
     // segundos mostrando o ranking entre rodadas
     rodadaAutomatica: true,
     // começa a próxima rodada sozinha
-    versaoConfig: 9,
+    versaoConfig: 10,
     letras: "ABCDEFGHIJLMNOPRSTUV",
     modo: "presente",
     // competitivo | sobrevivencia | relampago | presente | desafio
@@ -2115,7 +2115,7 @@
       // voz que anuncia a categoria e a letra
       vozNatural: true,
       // voz neural (mais natural) vinda do servidor; se falhar, usa a do celular
-      vozNome: "pt-BR-ThalitaMultilingualNeural",
+      vozNome: "pt-BR-FranciscaNeural",
       vozTom: 0,
       // % mais agudo (0 = voz natural, sem distorcer)
       vozVelocidade: 0,
@@ -2183,6 +2183,10 @@
     if (cfg2.versaoConfig < 9) {
       cfg2.versaoConfig = 9;
       if (cfg2.efeitos && cfg2.efeitos.vozTom === 12) cfg2.efeitos.vozTom = 0;
+    }
+    if (cfg2.versaoConfig < 10) {
+      cfg2.versaoConfig = 10;
+      if (cfg2.efeitos && cfg2.efeitos.vozNome === "pt-BR-ThalitaMultilingualNeural") cfg2.efeitos.vozNome = "pt-BR-FranciscaNeural";
     }
     return cfg2;
   }
