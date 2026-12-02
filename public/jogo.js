@@ -300,11 +300,15 @@
   const NOMES_LETRAS = { A: 'á', B: 'bê', C: 'cê', D: 'dê', E: 'é', F: 'efe', G: 'gê', H: 'agá', I: 'i', J: 'jota', K: 'cá', L: 'ele', M: 'eme', N: 'ene', O: 'ó', P: 'pê', Q: 'quê', R: 'erre', S: 'esse', T: 'tê', U: 'u', V: 'vê', W: 'dáblio', X: 'xis', Y: 'ípsilon', Z: 'zê' };
   const letraFalada = (l) => NOMES_LETRAS[String(l || '').toUpperCase()] || l;
   // de vez em quando (a cada 3 rodadas, no fim da rodada) ela lembra que quem segue vira balão
+  // (alterna os recados: seguir e presente)
   let rodadasSemLembrar = 0;
+  let qualRecado = 0;
+  const RECADOS = ['Siga para virar um balão!', 'Um presente deixa sua foto maior por aquela rodada. Se destaque!'];
   function lembrarSeguir() {
     if (++rodadasSemLembrar < 3) return;
     rodadasSemLembrar = 0;
-    setTimeout(() => Voz.falar('Siga para virar um balão!'), 7000);
+    const frase = RECADOS[qualRecado++ % RECADOS.length];
+    setTimeout(() => Voz.falar(frase), 7000);
   }
   function tratarEvento(ev) {
     window.dispatchEvent(new CustomEvent('jogo-evento', { detail: ev }));
