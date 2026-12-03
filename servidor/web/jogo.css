@@ -312,3 +312,7 @@ body.fase-resultado #rankingVivo { display: none; }
 .carta .cPal { font-size: 25px; font-weight: 800; opacity: 1; color: #ffe27a; text-shadow: 0 0 2px #000, 0 2px 0 rgba(0,0,0,.8); }
 .carta.destaque .cNome { font-size: 36px; }
 .linhaRank .nome, .pod .nome { text-shadow: 0 0 2px #000, 0 2px 0 rgba(0,0,0,.8); }
+
+/* pódio da rodada: o comentário que valeu ponto, embaixo do nome */
+.pod .pPal { font-weight: 900; font-size: 34px; line-height: 1.1; color: #ffe27a; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  text-shadow: 0 0 2px #000, 0 2px 0 rgba(0,0,0,.9); }

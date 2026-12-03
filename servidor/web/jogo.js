@@ -187,7 +187,7 @@
     $('#podioRodada').innerHTML = ordem.length
       ? ordem.map((t, i) => {
         const pos = top.indexOf(t);
-        return `<div class="pod ${pos === 0 ? 'p1' : ''} ${t.destaque ? 'destaque' : ''}" style="animation-delay:${i * 0.15}s">${avatar(t.nome, t.foto)}<div class="nome">${medalhas[pos]} ${esc(t.nome)}</div><div class="pts">+${t.pts}</div></div>`;
+        return `<div class="pod ${pos === 0 ? 'p1' : ''} ${t.destaque ? 'destaque' : ''}" style="animation-delay:${i * 0.15}s">${avatar(t.nome, t.foto)}<div class="nome">${medalhas[pos]} ${esc(t.nome)}</div>${t.palavra ? `<div class="pPal">${esc(t.palavra)}</div>` : ''}<div class="pts">+${t.pts}</div></div>`;
       }).join('')
       : '<div class="vazio">Ninguém pontuou nesta rodada 😅</div>';
     // resposta certa (continha/ditado)

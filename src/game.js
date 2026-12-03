@@ -514,7 +514,9 @@ export class Jogo extends Emissor {
     }
 
     const topRodada = Object.entries(rodadaPts)
-      .map(([id, pts]) => ({ id, pts, nome: this.jogadores.get(id)?.nome, foto: this.jogadores.get(id)?.foto, destaque: this.temDestaque(this.jogadores.get(id)) }))
+      .map(([id, pts]) => ({ id, pts, nome: this.jogadores.get(id)?.nome, foto: this.jogadores.get(id)?.foto, destaque: this.temDestaque(this.jogadores.get(id)),
+        // o que a pessoa comentou e valeu ponto (para o chat ver por que ela ganhou)
+        palavra: [...new Set(this.respostas.filter((r) => r.jogadorId === id && r.status === 'valida').map((r) => r.palavra))].join(', ') }))
       .sort((a, b) => b.pts - a.pts)
       .slice(0, 5);
 

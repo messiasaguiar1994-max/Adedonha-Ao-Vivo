@@ -1672,7 +1672,15 @@
       }
       const topRodada = Object.entries(rodadaPts).map(([id, pts]) => {
         var _a2, _b;
-        return { id, pts, nome: (_a2 = this.jogadores.get(id)) == null ? void 0 : _a2.nome, foto: (_b = this.jogadores.get(id)) == null ? void 0 : _b.foto, destaque: this.temDestaque(this.jogadores.get(id)) };
+        return {
+          id,
+          pts,
+          nome: (_a2 = this.jogadores.get(id)) == null ? void 0 : _a2.nome,
+          foto: (_b = this.jogadores.get(id)) == null ? void 0 : _b.foto,
+          destaque: this.temDestaque(this.jogadores.get(id)),
+          // o que a pessoa comentou e valeu ponto (para o chat ver por que ela ganhou)
+          palavra: [...new Set(this.respostas.filter((r) => r.jogadorId === id && r.status === "valida").map((r) => r.palavra))].join(", ")
+        };
       }).sort((a, b) => b.pts - a.pts).slice(0, 5);
       this.resultado = {
         rodadaPts,
