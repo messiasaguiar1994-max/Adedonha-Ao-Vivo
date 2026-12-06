@@ -79,7 +79,7 @@
     if (chave !== fundoAtual) {
       fundoAtual = chave;
       if (!f) caixa.innerHTML = '';
-      else if (/^video\//.test(f.mime || '') || /\.(mp4|webm|mov|m4v)$/i.test(f.nome || '')) caixa.innerHTML = `<video src="${esc(f.url)}" autoplay muted loop playsinline></video><div class="veu"></div>`;
+      else if (/^video\//.test(f.mime || '') || /\.(mp4|webm|mov|m4v)$/i.test(f.nome || '')) caixa.innerHTML = `<video src="${esc(f.url)}" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video><div class="veu"></div>`;
       else caixa.innerHTML = `<img src="${esc(f.url)}" alt=""><div class="veu"></div>`;
     }
     document.body.classList.toggle('comFundo', !!f && params.get('transparente') !== '1');

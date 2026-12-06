@@ -20,7 +20,18 @@ function arquivoDoJogo(res, caminho) {
   if (!rel || rel === 'jogo' || rel === 'overlay') rel = 'index.html';
   const arq = path.join(WEB, rel);
   if (!arq.startsWith(WEB + path.sep) || !fs.existsSync(arq) || !fs.statSync(arq).isFile()) return false;
-  res.writeHead(200, { 'Content-Type': TIPOS[path.extname(arq).toLowerCase()] || 'application/octet-stream', 'Cache-Control': rel.startsWith('modelos/') || rel.startsWith('fundos/') ? 'max-age=3600' : 'no-cache, no-store, must-revalidate', ...CORS });
+  const tamanho = fs.statSync(arq).size;
+  const cab = { 'Content-Type': TIPOS[path.extname(arq).toLowerCase()] || 'application/octet-stream', 'Cache-Control': rel.startsWith('modelos/') || rel.startsWith('fundos/') ? 'max-age=86400' : 'no-cache, no-store, must-revalidate', 'Accept-Ranges': 'bytes', ...CORS };
+  // vídeo: entrega em pedaços (o navegador não precisa baixar tudo de novo a cada volta do loop)
+  const faixa = /bytes=(\d*)-(\d*)/.exec(res.req?.headers?.range || '');
+  if (faixa) {
+    const ini = faixa[1] ? +faixa[1] : Math.max(0, tamanho - +faixa[2]);
+    const fim = faixa[1] && faixa[2] ? Math.min(+faixa[2], tamanho - 1) : tamanho - 1;
+    res.writeHead(206, { ...cab, 'Content-Range': `bytes ${ini}-${fim}/${tamanho}`, 'Content-Length': fim - ini + 1 });
+    fs.createReadStream(arq, { start: ini, end: fim }).pipe(res);
+    return true;
+  }
+  res.writeHead(200, { ...cab, 'Content-Length': tamanho });
   fs.createReadStream(arq).pipe(res);
   return true;
 }
