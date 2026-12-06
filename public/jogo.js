@@ -45,7 +45,7 @@
     Voz.configurar(efeitos);
     Musica.configurar(efeitos);
     window.dispatchEvent(new CustomEvent('efeitos-jogo', { detail: efeitos }));
-    if (typeof aplicarFundo === 'function' && ultimaMidia) aplicarFundo(ultimaMidia.fundo);
+    if (typeof aplicarFundo === 'function' && ultimaMidia) aplicarFundo(ultimaMidia.fundo || fundoDoLink);
     document.body.classList.toggle('semAnimacao', !efeitos.animacoes);
   }
 
@@ -86,8 +86,12 @@
     const veu = caixa.querySelector('.veu');
     if (veu) veu.style.opacity = String(efeitos.escurecerFundo ?? 0.35);
   }
+  // fundos que já vêm no jogo. No link do LIVE Studio a praia é o padrão (&fundo=0 tira; &fundo=praia escolhe)
+  const FUNDOS_FIXOS = { praia: { id: 'fixo-praia', url: '/fundos/praia.mp4', mime: 'video/mp4', nome: 'praia.mp4' } };
+  const pedidoFundo = params.get('fundo') ?? (params.has('usuario') || params.has('u') ? 'praia' : '');
+  const fundoDoLink = FUNDOS_FIXOS[pedidoFundo] || null;
   let ultimaMidia = { musicas: [], fundo: null };
-  function aplicarMidia(m) { ultimaMidia = m || { musicas: [], fundo: null }; Musica.usarArquivos(ultimaMidia.musicas); aplicarFundo(ultimaMidia.fundo); }
+  function aplicarMidia(m) { ultimaMidia = m || { musicas: [], fundo: null }; Musica.usarArquivos(ultimaMidia.musicas); aplicarFundo(ultimaMidia.fundo || fundoDoLink); }
   async function carregarMidia() {
     try { aplicarMidia(window.__midiaApp ? await window.__midiaApp.listar() : await (await fetch('/api/midia')).json()); } catch { /* sem mídia */ }
   }

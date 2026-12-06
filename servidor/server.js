@@ -14,13 +14,13 @@ import { fileURLToPath } from 'node:url';
 
 // a tela do jogo também fica neste endereço (para usar como link no TikTok LIVE Studio / OBS)
 const WEB = path.join(path.dirname(fileURLToPath(import.meta.url)), 'web');
-const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.glb': 'model/gltf-binary', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2', '.ico': 'image/x-icon' };
+const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.glb': 'model/gltf-binary', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg', '.mp4': 'video/mp4', '.woff2': 'font/woff2', '.ico': 'image/x-icon' };
 function arquivoDoJogo(res, caminho) {
   let rel = decodeURIComponent(caminho).replace(/^\/+/, '');
   if (!rel || rel === 'jogo' || rel === 'overlay') rel = 'index.html';
   const arq = path.join(WEB, rel);
   if (!arq.startsWith(WEB + path.sep) || !fs.existsSync(arq) || !fs.statSync(arq).isFile()) return false;
-  res.writeHead(200, { 'Content-Type': TIPOS[path.extname(arq).toLowerCase()] || 'application/octet-stream', 'Cache-Control': rel.startsWith('modelos/') ? 'max-age=3600' : 'no-cache, no-store, must-revalidate', ...CORS });
+  res.writeHead(200, { 'Content-Type': TIPOS[path.extname(arq).toLowerCase()] || 'application/octet-stream', 'Cache-Control': rel.startsWith('modelos/') || rel.startsWith('fundos/') ? 'max-age=3600' : 'no-cache, no-store, must-revalidate', ...CORS });
   fs.createReadStream(arq).pipe(res);
   return true;
 }
