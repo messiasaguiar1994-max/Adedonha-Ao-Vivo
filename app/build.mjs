@@ -50,6 +50,4 @@ console.log('Aplicativo montado em dist/');
 const WEB = path.join(RAIZ, 'servidor', 'web');
 fs.rmSync(WEB, { recursive: true, force: true });
 fs.cpSync(DIST, WEB, { recursive: true });
-// vídeos de fundo: só no link (não pesam no APK)
-fs.cpSync(path.join(RAIZ, 'public/fundos'), path.join(WEB, 'fundos'), { recursive: true });
 console.log('Cópia para o link do Render em servidor/web/');

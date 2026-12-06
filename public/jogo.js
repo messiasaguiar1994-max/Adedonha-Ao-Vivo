@@ -87,8 +87,8 @@
     if (veu) veu.style.opacity = String(efeitos.escurecerFundo ?? 0.35);
   }
   // fundos que já vêm no jogo. No link do LIVE Studio o lago da montanha é o padrão (&fundo=0 tira)
-  const FUNDOS_FIXOS = { montanha: { id: 'fixo-montanha', url: '/fundos/montanha.mp4', mime: 'video/mp4', nome: 'montanha.mp4' } };
-  const pedidoFundo = params.get('fundo') ?? (params.has('usuario') || params.has('u') ? 'montanha' : '');
+  const FUNDOS_FIXOS = {};
+  const pedidoFundo = params.get('fundo') || ''; // sem fundo de vídeo por padrão
   const fundoDoLink = FUNDOS_FIXOS[pedidoFundo] || null;
   let ultimaMidia = { musicas: [], fundo: null };
   function aplicarMidia(m) { ultimaMidia = m || { musicas: [], fundo: null }; Musica.usarArquivos(ultimaMidia.musicas); aplicarFundo(ultimaMidia.fundo || fundoDoLink); }
