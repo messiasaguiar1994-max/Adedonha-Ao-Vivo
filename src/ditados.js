@@ -1,5 +1,5 @@
 // Ditados populares: [começo que aparece na tela, final que o chat precisa completar]
-// A letra da rodada é a primeira letra do ditado.
+// A letra da rodada é a primeira letra da palavra que falta (o final do ditado).
 export const DITADOS = [
   ['Água mole em pedra dura, tanto bate até que', 'fura'],
   ['A pressa é inimiga da', 'perfeição'],

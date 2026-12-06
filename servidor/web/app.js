@@ -922,7 +922,7 @@
   }
   function letraDaPergunta(p) {
     if (p.tipo === "conta") return "=";
-    return normalizar(p.texto)[0].toUpperCase();
+    return normalizar(p.resposta || p.texto)[0].toUpperCase();
   }
   function confereResposta(p, mensagem) {
     const msg = normalizar(mensagem);

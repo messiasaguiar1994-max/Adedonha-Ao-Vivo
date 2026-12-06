@@ -36,7 +36,8 @@ export function novaPergunta(tipo, letra) {
 
 export function letraDaPergunta(p) {
   if (p.tipo === 'conta') return '=';
-  return normalizar(p.texto)[0].toUpperCase();
+  // ditado: a letra é a do começo da palavra que falta (a resposta), para não confundir o chat
+  return normalizar(p.resposta || p.texto)[0].toUpperCase();
 }
 
 // confere a resposta do chat
