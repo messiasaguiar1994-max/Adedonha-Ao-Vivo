@@ -25,7 +25,6 @@ await build({
 });
 fs.mkdirSync(path.join(DIST, 'modelos'), { recursive: true });
 fs.copyFileSync(path.join(RAIZ, 'public/modelos/menina.glb'), path.join(DIST, 'modelos/menina.glb'));
-fs.cpSync(path.join(RAIZ, 'public/fundos'), path.join(DIST, 'fundos'), { recursive: true });
 
 const pub = (f) => fs.readFileSync(path.join(RAIZ, 'public', f), 'utf8');
 for (const f of ['jogo.css', 'jogo.js', 'sons.js', 'painel.html', 'painel.css', 'painel.js', 'apresentadora.js']) fs.writeFileSync(path.join(DIST, f), pub(f));
@@ -51,4 +50,6 @@ console.log('Aplicativo montado em dist/');
 const WEB = path.join(RAIZ, 'servidor', 'web');
 fs.rmSync(WEB, { recursive: true, force: true });
 fs.cpSync(DIST, WEB, { recursive: true });
+// vídeos de fundo: só no link (não pesam no APK)
+fs.cpSync(path.join(RAIZ, 'public/fundos'), path.join(WEB, 'fundos'), { recursive: true });
 console.log('Cópia para o link do Render em servidor/web/');
